@@ -47,6 +47,11 @@ export async function fetchOutgoingTransfers(
     };
 
     const response = await fetcher(params);
+    if (process.env.NODE_ENV !== "test") {
+      console.log(
+        `📤 Outgoing page: ${allTransfers.length + (response.transfers?.length ?? 0)} transfers fetched`
+      );
+    }
     if (response.transfers && response.transfers.length > 0) {
       allTransfers.push(...response.transfers);
     }
@@ -79,6 +84,11 @@ export async function fetchIncomingTransfers(
     };
 
     const response = await fetcher(params);
+    if (process.env.NODE_ENV !== "test") {
+      console.log(
+        `📥 Incoming page: ${allTransfers.length + (response.transfers?.length ?? 0)} transfers fetched`
+      );
+    }
     if (response.transfers && response.transfers.length > 0) {
       allTransfers.push(...response.transfers);
     }
